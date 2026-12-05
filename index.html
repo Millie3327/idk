@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>i'm sorry huhu</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap');
+
+:root {
+  --lavender: #c8a8ef;
+  --pink: #edc5ed;
+  --purple: #9270bd;
+  --dark: #302449;
+  --cream: #fff6f8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  background-color: #17102e;
+  background-image: url("1000075299.gif");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--cream);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+#stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  color: #f5d9ff;
+  animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+  from {opacity:.25; transform:scale(.7)}
+  to {opacity:1; transform:scale(1.3)}
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  position: relative;
+}
+
+.music-btn {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 20;
+  background: #ffffff20;
+  color: white;
+  border: 1px solid #ffffff40;
+  padding: 11px 16px;
+  border-radius: 30px;
+  backdrop-filter: blur(10px);
+  font-size: 12px;
+}
+
+.scene {
+  width: 100%;
+  max-width: 480px;
+  min-height: 650px;
+  border: 1px solid #ffffff35;
+  border-radius: 28px;
+  padding: 35px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* Transparent purple glass effect */
+  background: rgba(35, 22, 61, 0.62);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+
+  box-shadow: 0 20px 70px #100b1e99;
+}
+
+.scene::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 24%;
+  background: linear-gradient(transparent, #171225aa);
+  pointer-events: none;
+}
+
+.content {
+  width: 100%;
+  position: relative;
+  z-index: 2;
+  animation: enter .7s ease;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@keyframes enter {
+  from {opacity:0; transform:translateY(18px)}
+  to {opacity:1; transform:translateY(0)}
+}
+
+h1 {
+  font-size: 29px;
+  line-height: 1.35;
+  color: #ffe4fa;
+  margin: 15px 0;
+}
+
+h2 {
+  font-size: 21px;
+  color: #f4d9ff;
+  margin: 12px 0;
+}
+
+p {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #f1e5f8;
+  margin: 13px 0;
+}
+
+.script {
+  font-family: 'Pacifico', cursive;
+  color: #ffd9f1;
+}
+
+.moon {
+  font-size: 52px;
+  position: absolute;
+  top: 32px;
+  right: 35px;
+  filter: drop-shadow(0 0 15px #ffe4a5);
+}
+
+.cat-main {
+  font-size: 100px;
+  display: block;
+  margin: 15px auto;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 10px 12px #17102466);
+}
+
+@keyframes float {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-12px)}
+}
+
+.cat-row {
+  font-size: 35px;
+  margin: 15px 0;
+  letter-spacing: 7px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 27px;
+  border-radius: 40px;
+  background: linear-gradient(135deg,#edc5ed,#b995e6);
+  color: #48315e;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 12px 5px;
+  box-shadow: 0 6px 20px #c99be755;
+  transition: .25s;
+}
+
+.btn:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 10px 25px #c99be788;
+}
+
+.btn:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.secondary {
+  background: #ffffff20;
+  color: white;
+  border: 1px solid #ffffff50;
+  box-shadow: none;
+}
+
+.tag {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #d8b9ed;
+  text-transform: uppercase;
+}
+
+.room {
+  background: #ffffff12;
+  border: 1px solid #ffffff30;
+  padding: 17px;
+  border-radius: 18px;
+  margin: 18px 0;
+  backdrop-filter: blur(8px);
+}
+
+.window {
+  width: 170px;
+  height: 150px;
+  margin: 15px auto;
+  border: 5px solid #c8a5e8;
+  border-radius: 50% 50% 12px 12px;
+  background: linear-gradient(#27234e,#65518b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 25px #d4a5ff33;
+  font-size: 30px;
+  position: relative;
+}
+
+.envelope {
+  font-size: 100px;
+  display: block;
+  cursor: pointer;
+  margin: 20px auto;
+  animation: float 2.5s infinite;
+  filter: drop-shadow(0 8px 15px #120b2c88);
+}
+
+.letter {
+  background: #fff4f9;
+  color: #60476c;
+  border-radius: 14px;
+  padding: 23px 20px;
+  margin: 18px 0;
+  text-align: left;
+  box-shadow: 0 8px 25px #110b2470;
+  border: 2px dashed #d9b4dc;
+  max-height: 330px;
+  overflow-y: auto;
+}
+
+.letter h2 {
+  color: #9365a4;
+  text-align: center;
+  font-family: 'Pacifico', cursive;
+}
+
+.letter p {
+  color: #66516c;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.cat-hunt {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.cat-box {
+  background: #ffffff14;
+  border: 1px solid #ffffff35;
+  border-radius: 18px;
+  padding: 18px 5px;
+  font-size: 43px;
+  transition: .3s;
+}
+
+.cat-box:hover {
+  background: #ffffff30;
+  transform: scale(1.08);
+}
+
+.cat-box.found {
+  background: #c5a0df55;
+  opacity: .55;
+  transform: scale(.95);
+}
+
+.note {
+  min-height: 70px;
+  padding: 15px;
+  border-radius: 15px;
+  background: #ffffff17;
+  border: 1px dashed #e4c3f5;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 15px 0;
+}
+
+.big-heart {
+  font-size: 95px;
+  display: block;
+  cursor: pointer;
+  animation: heartbeat 1.4s infinite;
+  filter: drop-shadow(0 0 22px #ff9ad8);
+}
+
+@keyframes heartbeat {
+  0%,100% {transform:scale(1)}
+  50% {transform:scale(1.15)}
+}
+
+.floating {
+  position: fixed;
+  pointer-events: none;
+  z-index: 30;
+  animation: fly 4s linear forwards;
+}
+
+@keyframes fly {
+  to {transform:translateY(-100vh) rotate(30deg);opacity:0}
+}
+
+.progress {
+  position: absolute;
+  top: 18px;
+  left: 25px;
+  right: 25px;
+  height: 4px;
+  border-radius: 20px;
+  background: #ffffff25;
+  z-index: 5;
+}
+
+.progress-fill {
+  width: 15%;
+  height: 100%;
+  background: #e8b9f3;
+  border-radius: 20px;
+  transition: width .5s;
+}
+/* PURPLE DREAMY GIFT BACKGROUND */
+
+body {
+  background: linear-gradient(
+    135deg,
+    #100b24,
+    #30204f,
+    #68458f,
+    #35204e,
+    #17102e
+  );
+  background-size: 400% 400%;
+  animation: purpleDream 15s ease infinite;
+}
+
+@keyframes purpleDream {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* YOUR ACTUAL ANIMATED GIF BACKGROUND */
+
+body {
+  background-image: url("1000075299.gif");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-color: #17102e;
+}
+
+/* Make the existing scene transparent enough
+   to show the animated background */
+
+.scene {
+  background: rgba(29, 19, 53, 0.68);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+/* Mobile background adjustment */
+
+@media (max-width: 600px) {
+  body {
+    background-position: center center;
+    background-attachment: scroll;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+   MUSIC OFF
+</button>
+
+<div class="app">
+
+<div class="scene">
+
+<div class="progress">
+  <div class="progress-fill" id="progress"></div>
+</div>
+
+<div class="moon">☾</div>
+
+
+<!-- SCENE 1: WELCOME -->
+
+<section class="content" id="s1">
+
+  <div class="tag">for my baby</div>
+
+  <div class="window">
+    🌙 ✦ 🐈
+  </div>
+
+  <span class="cat-main">🐈‍</span>
+
+  <h1 class="script">hi, baby! :))</h1>
+
+  <p>
+    i made this for you T^T
+  </p>
+
+  <div class="room">
+    <div class="cat-row">🐈 🐾 🐈‍🐾 </div>
+    <p style="margin:0">
+      there are some things waiting for you hehehe....
+    </p>
+  </div>
+
+  <button class="btn" onclick="go(2)">
+    click this :)
+  </button>
+
+</section>
+
+
+<!-- SCENE 2: THE ENVELOPE -->
+
+<section class="content hidden" id="s2">
+
+  <h1 class="script">a letter for you...</h1>
+
+  <span class="cat-main">🐱</span>
+
+  <p>
+    this little kitty has been keeping
+    something for you
+  </p>
+
+  <div class="envelope" onclick="openLetter()">
+    💌
+  </div>
+
+  <h2 id="envelopeText">tap this to open it</h2>
+
+  <div id="letterContent" class="letter hidden">
+
+    <h2>i'm really sorry po, baby :<<</h2>
+
+    <p>
+      hi, baby! i’m really sorry po for whatever i may have said or done. i made this website hoping na       somehow, kahit papaano, it could ease kahit a little lang po of the upset and tampo you might be feeling        towards me huhu.
+    </p>
+
+    <p>
+      i honestly don't know what i did, or if there's something i said or did that hurt you, but i'm really       sorry po talaga. if you're not ready to tell me yet, i understand and respect that naman po. but please,       just let me know when you're ready, okay?
+    </p>
+
+    <p>
+      i really want to fix things, baby. ayoko pong umabot na naman tayo sa point na magiging malaking away na       naman 'to between us. ayoko pong mag-away na naman tayo. ╥﹏╥
+    </p>
+
+    <p>
+      i'm willing to explain my side naman po if there's something i did wrong, and more than that, i'm willing       to listen and understand yours. i was actually double-checking our conversation kanina, trying to figure       out if may nasabi ba akong mali or something na hindi ko napansin. pero i couldn't find anything, but       maybe there's something na hindi ko realize or understand, and i'm sorry if that's the case man po...
+
+    </p>
+
+    <p>
+      please, please, just tell me when you're ready about whatever i may have said or done, okay? i want to       understand you, baby, and i want us to work things out. i'm really sorry po again, baby. take all the       time you need po. i'm willing to listen whenever you're ready :))
+    </p>
+
+    <p style="text-align:right">
+      your aloe vera
+    </p>
+
+  </div>
+
+  <button class="btn hidden" id="letterNext" onclick="go(3)">
+    continue
+  </button>
+
+</section>
+
+
+<!-- SCENE 3: FIND THE CATS -->
+
+<section class="content hidden" id="s3">
+
+  <div class="tag">cat adventure</div>
+
+  <h1 class="script">find or choose</h1>
+
+  <p>
+    ooooooh it has three na just short message sa each cat :p
+  </p>
+
+  <div class="cat-hunt">
+
+    <button class="cat-box" id="cat1" onclick="findCat(1)">
+      🐈
+    </button>
+
+    <button class="cat-box" id="cat2" onclick="findCat(2)">
+      /•᷅‎‎•᷄\੭
+    </button>
+
+    <button class="cat-box" id="cat3" onclick="findCat(3)">
+      🐱
+    </button>
+
+  </div>
+
+  <div class="note" id="catNote">
+    they are waiting...
+  </div>
+
+  <p id="catCount" class="tag">0 / 3 found</p>
+
+  <button class="btn" id="huntNext" disabled onclick="go(4)">
+    next
+  </button>
+
+</section>
+
+
+<!-- SCENE 4: A LITTLE REMINDER -->
+
+<section class="content hidden" id="s4">
+
+  <div class="tag">i miss youuu!</div>
+
+  <span class="cat-main">🐈💗</span>
+
+  <h1 class="script">a reminder...</h1>
+
+  <div class="room">
+
+    <p>
+      i love youuuuuuuuuu!
+    </p>
+
+    <p>
+      i love youuuuu sooooo muchhhhh! :)
+    </p>
+
+    <p>
+      i love you more and moreeee, baby! :b
+    </p>
+
+  </div>
+
+  <div class="cat-row">🐱 🐾 🐈‍</div>
+
+  <button class="btn" onclick="go(5)">
+    heh more pa
+  </button>
+
+</section>
+
+
+<!-- SCENE 5: THE HUG -->
+
+<section class="content hidden" id="s5">
+
+  <div class="tag">a special delivery for my baby</div>
+
+  <h1 class="script">a big and many hugs!</h1>
+
+  <p>
+    this is a virtual hug from me po :))
+  </p>
+
+  <span class="cat-main">🐱🐱</span>
+
+  <p>hmmm, there's only one way to receive it eh...</p>
+
+  <span class="big-heart" onclick="giveHug()">💜</span>
+
+  <h2 id="hugText">here. tap this, baby!</h2>
+
+  <div id="hugResult" class="hidden">
+
+    <h1 class="script">biggest hugggg for my baby!!</h1>
+
+    <div class="cat-row">😽 💗 😽</div>
+
+    <p>
+      imagine me hugging you really, really tighttt
+      right now. sending you many and all the kisses too! <3
+    </p>
+
+    <button class="btn" onclick="go(6)">
+      okay, last na hehe
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- SCENE 6: FINAL -->
+
+<section class="content hidden" id="s6">
+
+  <div class="tag">i miss youuu!</div>
+
+  <span class="cat-main">😽</span>
+
+  <h1 class="script">thank you, baby, na tinapos mo po ito</h1>
+
+  <div class="room">
+
+    <h2>my favorite person.</h2>
+
+    <p>
+      i love you, even on the difficult days.
+    </p>
+
+    <p>
+      i'm sorry po again. hindi ko naman pong inaano na you forgive me kaagad, pero i hope you talk to me about       things na tampo mo sa akin kasi gusto ko pong ayusin 'yon 
+    </p>
+
+    <p>
+      no pressure po, okay?
+      i love you so much!
+    </p>
+
+    <div class="cat-row">💜💙
+</div>
+
+    <h2 class="script">always and always</h2>
+
+  </div>
+
+  <button class="btn" onclick="celebrate()">
+    more cats emoji
+  </button>
+
+  <button class="btn secondary" onclick="restart()">
+    read again?
+  </button>
+
+</section>
+
+</div>
+</div>
+
+
+<script>
+
+// CREATE THE NIGHT SKY
+
+const stars = document.getElementById("stars");
+
+for(let i=0;i<65;i++){
+  let star = document.createElement("span");
+  star.className = "star";
+  star.innerHTML = ["✦","·","✧","⋆"][Math.floor(Math.random()*4)];
+  star.style.left = Math.random()*100+"%";
+  star.style.top = Math.random()*100+"%";
+  star.style.fontSize = (8+Math.random()*15)+"px";
+  star.style.animationDelay = Math.random()*3+"s";
+  stars.appendChild(star);
+}
+
+
+// MUSIC
+
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+
+function toggleMusic(){
+  if(music.paused){
+    music.play().then(()=>{
+      musicBtn.innerHTML="♫ MUSIC ON";
+    }).catch(()=>{});
+  } else {
+    music.pause();
+    musicBtn.innerHTML="♫ MUSIC OFF";
+  }
+}
+
+
+// NAVIGATION
+
+function go(number){
+
+  document.querySelectorAll(".content").forEach(el=>{
+    el.classList.add("hidden");
+  });
+
+  const next = document.getElementById("s"+number);
+  next.classList.remove("hidden");
+
+  document.getElementById("progress").style.width =
+    (number/6*100)+"%";
+
+  burst();
+
+}
+
+
+// OPEN THE LETTER
+
+function openLetter(){
+
+  document.getElementById("letterContent")
+    .classList.remove("hidden");
+
+  document.getElementById("envelopeText")
+    .innerHTML="message from me";
+
+  document.getElementById("letterNext")
+    .classList.remove("hidden");
+
+  document.querySelector(".envelope").innerHTML="💝";
+
+}
+
+
+// CAT HUNT
+
+const messages = [
+  "#1 says: baby, sobrang ganda mo po... like always hehe",
+  "#2 says: miss ko na tube at timi",
+  "#3 says: someone here loves you very, very much! hihi"
+];
+
+let found = [];
+
+function findCat(number){
+
+  if(found.includes(number)) return;
+
+  found.push(number);
+
+  const cat = document.getElementById("cat"+number);
+  cat.classList.add("found");
+  cat.innerHTML="💗";
+
+  document.getElementById("catNote").innerHTML =
+    messages[number-1];
+
+  document.getElementById("catCount").innerHTML =
+    found.length+" / 3 cats found";
+
+  if(found.length===3){
+    document.getElementById("catNote").innerHTML =
+      " wow youfound all three! one more surprise bleh";
+
+    document.getElementById("huntNext").disabled=false;
+  }
+
+  hearts(5);
+}
+
+
+// HUG SURPRISE
+
+function giveHug(){
+
+  document.getElementById("hugText").innerHTML =
+    "sending the warmest hug ever!";
+
+  document.getElementById("hugResult")
+    .classList.remove("hidden");
+
+  hearts(35);
+}
+
+
+// FLOATING HEARTS AND CATS
+
+function hearts(amount){
+
+  for(let i=0;i<amount;i++){
+
+    let item=document.createElement("div");
+    item.className="floating";
+
+    item.innerHTML=["💜","💕","🐾","🐱","✨","♡"][
+      Math.floor(Math.random()*6)
+    ];
+
+    item.style.left=Math.random()*100+"vw";
+    item.style.bottom="0";
+    item.style.fontSize=(17+Math.random()*22)+"px";
+
+    document.body.appendChild(item);
+
+    setTimeout(()=>item.remove(),4500);
+  }
+}
+
+function burst(){
+  hearts(12);
+}
+
+function celebrate(){
+  hearts(60);
+}
+
+
+// RESTART
+
+function restart(){
+
+  found=[];
+
+  [1,2,3].forEach(n=>{
+    const cat=document.getElementById("cat"+n);
+    cat.classList.remove("found");
+    cat.innerHTML=["🐈","🐈‍⬛","🐱"][n-1];
+  });
+
+  document.getElementById("catNote").innerHTML =
+    "Three cats are waiting for you... 🐾";
+
+  document.getElementById("catCount").innerHTML =
+    "0 / 3 cats found";
+
+  document.getElementById("huntNext").disabled=true;
+
+  document.getElementById("letterContent")
+    .classList.add("hidden");
+
+  document.getElementById("letterNext")
+    .classList.add("hidden");
+
+  document.querySelector(".envelope").innerHTML="💌";
+
+  document.getElementById("envelopeText").innerHTML =
+    "Tap the letter to open it ♡";
+
+  document.getElementById("hugResult")
+    .classList.add("hidden");
+
+  document.getElementById("hugText").innerHTML =
+    "Tap the heart, baby!";
+
+  go(1);
+}
+
+</script>
+
+</body>
+</html>
